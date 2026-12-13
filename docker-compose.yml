@@ -1,0 +1,16 @@
+# Server Manager 2 в Docker.
+#   1. docker compose up -d
+#   2. docker compose logs panel   — там будет логин и пароль администратора (показываются один раз)
+#   3. откройте http://localhost:3001
+# ВАЖНО: из контейнера панель управляет только тем, что запущено ВНУТРИ контейнера. Чтобы управлять приложениями самого компьютера,
+# устанавливайте панель на компьютер (см. docs/INSTALL.md). Контейнер удобен для главной панели, которая управляет агентами.
+services:
+  panel:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "3001:3001"
+    volumes:
+      - sm-data:/data
+volumes:
+  sm-data:

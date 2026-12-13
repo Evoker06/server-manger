@@ -1,24 +1,31 @@
 {
   "name": "server-manager",
-  "version": "2.0.0",
-  "main": "server.js",
-  "scripts": {
-    "start": "node server.js",
-    "test": "node --test test/*.test.js"
-  },
+  "version": "2.0.0-beta.2.5",
+  "description": "Server Manager 2.0 — панель управления серверами и приложениями",
+  "private": true,
+  "type": "module",
   "engines": {
-    "node": ">=20"
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "test": "node --test --test-reporter=spec --test-timeout=60000 \"test/**/*.test.ts\"",
+    "config:init": "node scripts/config-init.ts",
+    "config:reference": "node scripts/config-init.ts --reference",
+    "doctor": "node scripts/doctor.ts",
+    "migrate": "node scripts/migrate-legacy.ts",
+    "diagnose:legacy": "node scripts/diagnose-legacy-crash.cjs",
+    "start": "node src/server/main.ts",
+    "test:report": "node scripts/run-tests.ts",
+    "typecheck": "tsc -p .",
+    "restore-panel": "node scripts/restore-panel.ts",
+    "agent-code": "node scripts/agent-code.ts",
+    "test:e2e": "node --test --test-reporter=spec --test-timeout=120000 test/ui.e2e.test.ts"
   },
   "dependencies": {
-    "express": "^4.21.1",
-    "ws": "^8.18.0",
-    "better-sqlite3": "^12.5.0",
-    "bcryptjs": "^2.4.3",
-    "jsonwebtoken": "^9.0.2",
-    "archiver": "^7.0.1",
-    "unzipper": "^0.12.0",
-    "node-cron": "^3.0.3",
-    "pidusage": "^3.0.2"
+    "bcryptjs": "^2.4.3"
   },
-  "description": "Server Manager — веб-панель для управления приложениями, файлами и серверами"
+  "devDependencies": {
+    "typescript": "^6.0.3",
+    "@types/node": "^26.6.3"
+  }
 }

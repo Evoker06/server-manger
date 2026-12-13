@@ -1,0 +1,23 @@
+# Служба systemd (Linux). Установка — см. docs/INSTALL.md, раздел «Автозапуск в Linux».
+# Замените /opt/server-manager и пользователя на свои. Не запускайте от root, если без этого можно обойтись.
+[Unit]
+Description=Server Manager 2
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=servermanager
+WorkingDirectory=/opt/server-manager
+Environment=SM_SUPERVISED=1
+ExecStart=/usr/bin/node src/server/main.ts
+# Панель при перезапуске из интерфейса выходит с кодом 75 — systemd поднимет её снова
+Restart=always
+RestartSec=3
+# Остановка: панель сама мягко завершает приложения; даём ей время
+TimeoutStopSec=90
+KillMode=mixed
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

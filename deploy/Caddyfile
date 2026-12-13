@@ -1,0 +1,6 @@
+# HTTPS для панели через Caddy (https://caddyserver.com) — сертификат выпускается и обновляется сам.
+# Замените panel.example.com на свой адрес (запись DNS должна указывать на этот компьютер).
+# В config.json панели укажите:  server.host = "127.0.0.1",  server.port = 3001,  server.trustProxy = 1,  server.publicUrl = "https://panel.example.com"
+panel.example.com {
+	reverse_proxy 127.0.0.1:3001
+}

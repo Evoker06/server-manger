@@ -1,0 +1,186 @@
+[2026-12-13T09:01:00.070Z] [system] [Server Manager] Запуск PID 7184
+[2026-12-13T09:01:00.668Z] [stdout] Starting org.bukkit.craftbukkit.Main
+[2026-12-13T09:01:01.249Z] [stderr] 2026-12-13T09:01:01.248491800Z ServerMain WARN Advanced terminal features are not available in this environment
+[2026-12-13T09:01:01.504Z] [stdout] [16:01:01 INFO]: [bootstrap] Running Java 25 (Java HotSpot(TM) 64-Bit Server VM 25.0.5+9-LTS-148; Oracle Corporation null) on Windows 11 10.0 (amd64)
+[2026-12-13T09:01:01.504Z] [stdout] [16:01:01 INFO]: [bootstrap] Loading Paper 26.3-273-main@f9a9898 (2026-12-01T09:41:35Z) for Minecraft 26.3
+[2026-12-13T09:01:01.509Z] [stdout] [16:01:01 INFO]: [PluginInitializerManager] Initializing plugins...
+[2026-12-13T09:01:01.822Z] [stdout] [16:01:01 INFO]: [PluginInitializerManager] Initialized 2 plugins
+[2026-12-13T09:01:01.823Z] [stdout] [16:01:01 INFO]: [PluginInitializerManager] Bukkit plugins (2):
+[2026-12-13T09:01:01.823Z] [stdout]  - CoreProtect (25.0), LuckPerms (5.5.71)
+[2026-12-13T09:01:05.352Z] [stdout] [16:01:05 INFO]: [ca.spottedleaf.dataconverter.minecraft.datatypes.MCTypeRegistry] Initialising converters for DataConverter...
+[2026-12-13T09:01:05.444Z] [stdout] [16:01:05 INFO]: [com.destroystokyo.paper.profile.PaperServicesDiscoveryService] Environment: Environment[discoveryUrl=https://discovery.minecraftservices.com/minecraft/client, name=PROD]
+[2026-12-13T09:01:05.713Z] [stdout] [16:01:05 INFO]: [ca.spottedleaf.dataconverter.minecraft.datatypes.MCTypeRegistry] Finished initialising converters for DataConverter in 361.3ms
+[2026-12-13T09:01:06.876Z] [stdout] [16:01:06 INFO]: Loaded 1866 advancements
+[2026-12-13T09:01:07.142Z] [stdout] [16:01:07 INFO]: Starting minecraft server version 26.3
+[2026-12-13T09:01:07.142Z] [stdout] [16:01:07 INFO]: Loading properties
+[2026-12-13T09:01:07.187Z] [stdout] [16:01:07 INFO]: This server is running Paper version 26.3-273-main@f9a9898 (2026-12-01T09:41:35Z) (Implementing API version 26.3.build.273-stable)
+[2026-12-13T09:01:07.241Z] [stdout] [16:01:07 INFO]: [spark] This server bundles the spark profiler. For more information please visit https://docs.papermc.io/paper/profiling
+[2026-12-13T09:01:07.304Z] [stdout] [16:01:07 INFO]: Using 4 threads for Netty based IO
+[2026-12-13T09:01:07.304Z] [stdout] [16:01:07 INFO]: Server Ping Player Sample Count: 12
+[2026-12-13T09:01:07.540Z] [stdout] [16:01:07 INFO]: [MoonriseCommon] Paper is using 3 worker threads, 1 I/O threads
+[2026-12-13T09:01:07.543Z] [stdout] [16:01:07 INFO]: [ca.spottedleaf.moonrise.common.util.FMA] FMA supported: true (performance test)
+[2026-12-13T09:01:07.726Z] [stdout] [16:01:07 INFO]: Default game type: SURVIVAL
+[2026-12-13T09:01:07.726Z] [stdout] [16:01:07 INFO]: Generating keypair
+[2026-12-13T09:01:07.744Z] [stdout] [16:01:07 INFO]: Starting Minecraft server on *:25565
+[2026-12-13T09:01:07.776Z] [stdout] [16:01:07 INFO]: Paper: Using Java compression from Velocity.
+[2026-12-13T09:01:07.776Z] [stdout] [16:01:07 INFO]: Paper: Using Java cipher from Velocity.
+[2026-12-13T09:01:07.910Z] [stdout] [16:01:07 INFO]: [SpigotLibraryLoader] [CoreProtect] Loading 1 libraries... please wait
+[2026-12-13T09:01:07.958Z] [stdout] [16:01:07 INFO]: [SpigotLibraryLoader] [CoreProtect] Loaded library C:\Users\admin\Desktop\????? ????? (2)\libraries\org\duckdb\duckdb_jdbc\1.4.5.0\duckdb_jdbc-1.4.5.0.jar
+[2026-12-13T09:01:07.976Z] [stdout] [16:01:07 INFO]: [LuckPerms] Loading server plugin LuckPerms v5.5.71
+[2026-12-13T09:01:08.182Z] [stdout] [16:01:08 INFO]: [LuckPerms] Loading configuration...
+[2026-12-13T09:01:08.232Z] [stdout] [16:01:08 INFO]: [CoreProtect] Loading server plugin CoreProtect v25.0
+[2026-12-13T09:01:08.234Z] [stdout] [16:01:08 INFO]: Server permissions file permissions.yml is empty, ignoring it
+[2026-12-13T09:01:08.235Z] [stdout] [16:01:08 INFO]: [LuckPerms] Enabling LuckPerms v5.5.71
+[2026-12-13T09:01:08.348Z] [stdout] [16:01:08 INFO]: [38;2;85;255;255m       [38;2;0;170;170m __    [0m
+[2026-12-13T09:01:08.349Z] [stdout] [16:01:08 INFO]: [38;2;85;255;255m  |    [38;2;0;170;170m|__)   [38;2;0;170;0mLuckPerms[0m [38;2;85;255;255mv5.5.71[0m
+[2026-12-13T09:01:08.350Z] [stdout] [16:01:08 INFO]: [38;2;85;255;255m  |___ [38;2;0;170;170m|      [38;2;85;85;85mRunning on Bukkit - Paper[0m
+[2026-12-13T09:01:08.350Z] [stdout] [16:01:08 INFO]: 
+[2026-12-13T09:01:08.425Z] [stdout] [16:01:08 INFO]: [LuckPerms] Loading storage provider... [H2]
+[2026-12-13T09:01:08.699Z] [stdout] [16:01:08 INFO]: [LuckPerms] Loading internal permission managers...
+[2026-12-13T09:01:08.761Z] [stdout] [16:01:08 INFO]: [LuckPerms] Performing initial data load...
+[2026-12-13T09:01:08.821Z] [stdout] [16:01:08 INFO]: [LuckPerms] Successfully enabled. (took 585ms)
+[2026-12-13T09:01:08.822Z] [stdout] [16:01:08 INFO]: Preparing level "world"
+[2026-12-13T09:01:09.261Z] [stdout] [16:01:09 INFO]: Loading 0 persistent chunks for level 'minecraft:overworld'...
+[2026-12-13T09:01:09.275Z] [stdout] [16:01:09 INFO]: Prepared spawn area in 13 ms
+[2026-12-13T09:01:09.275Z] [stdout] [16:01:09 INFO]: Loading 0 persistent chunks for level 'minecraft:the_nether'...
+[2026-12-13T09:01:09.290Z] [stdout] [16:01:09 INFO]: Prepared spawn area in 15 ms
+[2026-12-13T09:01:09.290Z] [stdout] [16:01:09 INFO]: Loading 0 persistent chunks for level 'minecraft:the_end'...
+[2026-12-13T09:01:09.306Z] [stdout] [16:01:09 INFO]: Prepared spawn area in 15 ms
+[2026-12-13T09:01:09.306Z] [stdout] [16:01:09 INFO]: Done preparing level "world" (0.483s)
+[2026-12-13T09:01:09.308Z] [stdout] [16:01:09 INFO]: [CoreProtect] Enabling CoreProtect v25.0
+[2026-12-13T09:01:09.973Z] [stdout] [16:01:09 INFO]: [CoreProtect] CoreProtect Community Edition has been successfully enabled![38;2;255;255;255m [0m
+[2026-12-13T09:01:09.973Z] [stdout] [16:01:09 INFO]: [CoreProtect] Using DuckDB for data storage.
+[2026-12-13T09:01:09.973Z] [stdout] [16:01:09 INFO]: --------------------
+[2026-12-13T09:01:09.973Z] [stdout] [16:01:09 INFO]: [CoreProtect] Enjoy CoreProtect? Join our Discord!
+[2026-12-13T09:01:09.973Z] [stdout] [16:01:09 INFO]: [CoreProtect] Discord: www.coreprotect.net/discord/
+[2026-12-13T09:01:09.973Z] [stdout] [16:01:09 INFO]: --------------------
+[2026-12-13T09:01:10.098Z] [stdout] [16:01:10 INFO]: [spark] Starting background profiler...
+[2026-12-13T09:01:10.106Z] [stdout] [16:01:10 INFO]: [spark] The async-profiler engine is not supported for your os/arch (windows11/amd64), so the built-in Java engine will be used instead.
+[2026-12-13T09:01:10.145Z] [stdout] [16:01:10 INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[2026-12-13T09:01:10.167Z] [stdout] [16:01:10 INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[2026-12-13T09:01:10.180Z] [stdout] [16:01:10 INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[2026-12-13T09:01:10.201Z] [stdout] [16:01:10 INFO]: Running delayed init tasks
+[2026-12-13T09:01:10.202Z] [stdout] [16:01:10 INFO]: Done (9.487s)! For help, type "help"
+[2026-12-13T09:01:10.782Z] [stdout] [16:01:10 INFO]: *** Currently you are 4 builds behind ***
+[2026-12-13T09:01:10.782Z] [stdout] [16:01:10 INFO]: *** It is highly recommended to download the latest build from https://papermc.io/downloads/paper ***
+[2026-12-13T09:01:13.028Z] [stdout] [16:01:13 INFO]: System chat: Stopping the server
+[2026-12-13T09:01:13.052Z] [stdout] [16:01:13 INFO]: Stopping server
+[2026-12-13T09:01:13.053Z] [stdout] [16:01:13 INFO]: [CoreProtect] Disabling CoreProtect v25.0
+[2026-12-13T09:01:13.058Z] [stdout] [16:01:13 INFO]: [CoreProtect] Finishing up data logging. Please wait...
+[2026-12-13T09:01:15.584Z] [stdout] [16:01:15 INFO]: [CoreProtect] Success! Disabled CoreProtect v25.0
+[2026-12-13T09:01:15.586Z] [stdout] [16:01:15 INFO]: [LuckPerms] Disabling LuckPerms v5.5.71
+[2026-12-13T09:01:15.586Z] [stdout] [16:01:15 INFO]: [LuckPerms] Starting shutdown process...
+[2026-12-13T09:01:15.588Z] [stdout] [16:01:15 INFO]: [LuckPerms] Closing storage...
+[2026-12-13T09:01:15.612Z] [stdout] [16:01:15 INFO]: [LuckPerms] Goodbye!
+[2026-12-13T09:01:15.614Z] [stdout] [16:01:15 INFO]: Saving players
+[2026-12-13T09:01:15.614Z] [stdout] [16:01:15 INFO]: Saving worlds
+[2026-12-13T09:01:15.621Z] [stdout] [16:01:15 INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[2026-12-13T09:01:15.635Z] [stdout] [16:01:15 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'minecraft:overworld'
+[2026-12-13T09:01:15.635Z] [stdout] [16:01:15 INFO]: [ChunkHolderManager] Halted chunk system for world 'minecraft:overworld'
+[2026-12-13T09:01:15.635Z] [stdout] [16:01:15 INFO]: [ChunkHolderManager] Saving all chunkholders for world 'minecraft:overworld'
+[2026-12-13T09:01:15.636Z] [stdout] [16:01:15 INFO]: [ChunkHolderManager] Saved 0 block chunks, 0 entity chunks, 0 poi chunks in world 'minecraft:overworld' in 0.00s
+[2026-12-13T09:01:15.636Z] [stdout] [16:01:15 INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'minecraft:overworld'
+[2026-12-13T09:01:15.636Z] [stdout] [16:01:15 INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'minecraft:overworld'
+[2026-12-13T09:01:15.637Z] [stdout] [16:01:15 INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[2026-12-13T09:01:15.646Z] [stdout] [16:01:15 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'minecraft:the_nether'
+[2026-12-13T09:01:15.646Z] [stdout] [16:01:15 INFO]: [ChunkHolderManager] Halted chunk system for world 'minecraft:the_nether'
+[2026-12-13T09:01:15.646Z] [stdout] [16:01:15 INFO]: [ChunkHolderManager] Saving all chunkholders for world 'minecraft:the_nether'
+[2026-12-13T09:01:15.646Z] [stdout] [16:01:15 INFO]: [ChunkHolderManager] Saved 0 block chunks, 0 entity chunks, 0 poi chunks in world 'minecraft:the_nether' in 0.00s
+[2026-12-13T09:01:15.646Z] [stdout] [16:01:15 INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'minecraft:the_nether'
+[2026-12-13T09:01:15.646Z] [stdout] [16:01:15 INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'minecraft:the_nether'
+[2026-12-13T09:01:15.646Z] [stdout] [16:01:15 INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[2026-12-13T09:01:15.657Z] [stdout] [16:01:15 INFO]: [ChunkHolderManager] Waiting 60s for chunk system to halt for world 'minecraft:the_end'
+[2026-12-13T09:01:15.657Z] [stdout] [16:01:15 INFO]: [ChunkHolderManager] Halted chunk system for world 'minecraft:the_end'
+[2026-12-13T09:01:15.657Z] [stdout] [16:01:15 INFO]: [ChunkHolderManager] Saving all chunkholders for world 'minecraft:the_end'
+[2026-12-13T09:01:15.657Z] [stdout] [16:01:15 INFO]: [ChunkHolderManager] Saved 0 block chunks, 0 entity chunks, 0 poi chunks in world 'minecraft:the_end' in 0.00s
+[2026-12-13T09:01:15.657Z] [stdout] [16:01:15 INFO]: [ChunkHolderManager] Waiting 60s for chunk I/O to halt for world 'minecraft:the_end'
+[2026-12-13T09:01:15.657Z] [stdout] [16:01:15 INFO]: [ChunkHolderManager] Halted I/O scheduler for world 'minecraft:the_end'
+[2026-12-13T09:01:15.658Z] [stdout] [16:01:15 INFO]: Waiting for all RegionFile I/O tasks to complete...
+[2026-12-13T09:01:15.658Z] [stdout] [16:01:15 INFO]: All RegionFile I/O tasks to complete
+[2026-12-13T09:01:15.658Z] [stdout] [16:01:15 INFO]: [MoonriseCommon] Awaiting termination of worker pool for up to 60s...
+[2026-12-13T09:01:15.658Z] [stdout] [16:01:15 INFO]: [MoonriseCommon] Awaiting termination of I/O pool for up to 60s...
+[2026-12-13T09:01:16.389Z] [system] [Server Manager] Процесс завершён с кодом 0
+[2026-12-13T09:01:23.987Z] [system] [Server Manager] Запуск PID 5560
+[2026-12-13T09:01:24.595Z] [stdout] Starting org.bukkit.craftbukkit.Main
+[2026-12-13T09:01:25.184Z] [stderr] 2026-12-13T09:01:25.183436400Z ServerMain WARN Advanced terminal features are not available in this environment
+[2026-12-13T09:01:25.430Z] [stdout] [16:01:25 INFO]: [bootstrap] Running Java 25 (Java HotSpot(TM) 64-Bit Server VM 25.0.5+9-LTS-148; Oracle Corporation null) on Windows 11 10.0 (amd64)
+[2026-12-13T09:01:25.431Z] [stdout] [16:01:25 INFO]: [bootstrap] Loading Paper 26.3-273-main@f9a9898 (2026-12-01T09:41:35Z) for Minecraft 26.3
+[2026-12-13T09:01:25.435Z] [stdout] [16:01:25 INFO]: [PluginInitializerManager] Initializing plugins...
+[2026-12-13T09:01:25.780Z] [stdout] [16:01:25 INFO]: [PluginInitializerManager] Initialized 2 plugins
+[2026-12-13T09:01:25.780Z] [stdout] [16:01:25 INFO]: [PluginInitializerManager] Bukkit plugins (2):
+[2026-12-13T09:01:25.780Z] [stdout]  - CoreProtect (25.0), LuckPerms (5.5.71)
+[2026-12-13T09:01:29.499Z] [stdout] [16:01:29 INFO]: [ca.spottedleaf.dataconverter.minecraft.datatypes.MCTypeRegistry] Initialising converters for DataConverter...
+[2026-12-13T09:01:29.601Z] [stdout] [16:01:29 INFO]: [com.destroystokyo.paper.profile.PaperServicesDiscoveryService] Environment: Environment[discoveryUrl=https://discovery.minecraftservices.com/minecraft/client, name=PROD]
+[2026-12-13T09:01:29.921Z] [stdout] [16:01:29 INFO]: [ca.spottedleaf.dataconverter.minecraft.datatypes.MCTypeRegistry] Finished initialising converters for DataConverter in 421.7ms
+[2026-12-13T09:01:31.180Z] [stdout] [16:01:31 INFO]: Loaded 1866 advancements
+[2026-12-13T09:01:31.443Z] [stdout] [16:01:31 INFO]: Starting minecraft server version 26.3
+[2026-12-13T09:01:31.444Z] [stdout] [16:01:31 INFO]: Loading properties
+[2026-12-13T09:01:31.483Z] [stdout] [16:01:31 INFO]: This server is running Paper version 26.3-273-main@f9a9898 (2026-12-01T09:41:35Z) (Implementing API version 26.3.build.273-stable)
+[2026-12-13T09:01:31.536Z] [stdout] [16:01:31 INFO]: [spark] This server bundles the spark profiler. For more information please visit https://docs.papermc.io/paper/profiling
+[2026-12-13T09:01:31.597Z] [stdout] [16:01:31 INFO]: Server Ping Player Sample Count: 12
+[2026-12-13T09:01:31.597Z] [stdout] [16:01:31 INFO]: Using 4 threads for Netty based IO
+[2026-12-13T09:01:31.837Z] [stdout] [16:01:31 INFO]: [MoonriseCommon] Paper is using 3 worker threads, 1 I/O threads
+[2026-12-13T09:01:31.841Z] [stdout] [16:01:31 INFO]: [ca.spottedleaf.moonrise.common.util.FMA] FMA supported: true (performance test)
+[2026-12-13T09:01:32.010Z] [stdout] [16:01:32 INFO]: Default game type: SURVIVAL
+[2026-12-13T09:01:32.010Z] [stdout] [16:01:32 INFO]: Generating keypair
+[2026-12-13T09:01:32.032Z] [stdout] [16:01:32 INFO]: Starting Minecraft server on *:25565
+[2026-12-13T09:01:32.065Z] [stdout] [16:01:32 INFO]: Paper: Using Java compression from Velocity.
+[2026-12-13T09:01:32.065Z] [stdout] [16:01:32 INFO]: Paper: Using Java cipher from Velocity.
+[2026-12-13T09:01:32.205Z] [stdout] [16:01:32 INFO]: [SpigotLibraryLoader] [CoreProtect] Loading 1 libraries... please wait
+[2026-12-13T09:01:32.261Z] [stdout] [16:01:32 INFO]: [SpigotLibraryLoader] [CoreProtect] Loaded library C:\Users\admin\Desktop\????? ????? (2)\libraries\org\duckdb\duckdb_jdbc\1.4.5.0\duckdb_jdbc-1.4.5.0.jar
+[2026-12-13T09:01:32.281Z] [stdout] [16:01:32 INFO]: [LuckPerms] Loading server plugin LuckPerms v5.5.71
+[2026-12-13T09:01:32.460Z] [stdout] [16:01:32 INFO]: [LuckPerms] Loading configuration...
+[2026-12-13T09:01:32.516Z] [stdout] [16:01:32 INFO]: [CoreProtect] Loading server plugin CoreProtect v25.0
+[2026-12-13T09:01:32.518Z] [stdout] [16:01:32 INFO]: Server permissions file permissions.yml is empty, ignoring it
+[2026-12-13T09:01:32.518Z] [stdout] [16:01:32 INFO]: [LuckPerms] Enabling LuckPerms v5.5.71
+[2026-12-13T09:01:32.631Z] [stdout] [16:01:32 INFO]: [38;2;85;255;255m       [38;2;0;170;170m __    [0m
+[2026-12-13T09:01:32.632Z] [stdout] [16:01:32 INFO]: [38;2;85;255;255m  |    [38;2;0;170;170m|__)   [38;2;0;170;0mLuckPerms[0m [38;2;85;255;255mv5.5.71[0m
+[2026-12-13T09:01:32.632Z] [stdout] [16:01:32 INFO]: [38;2;85;255;255m  |___ [38;2;0;170;170m|      [38;2;85;85;85mRunning on Bukkit - Paper[0m
+[2026-12-13T09:01:32.633Z] [stdout] [16:01:32 INFO]: 
+[2026-12-13T09:01:32.707Z] [stdout] [16:01:32 INFO]: [LuckPerms] Loading storage provider... [H2]
+[2026-12-13T09:01:32.969Z] [stdout] [16:01:32 INFO]: [LuckPerms] Loading internal permission managers...
+[2026-12-13T09:01:33.033Z] [stdout] [16:01:33 INFO]: [LuckPerms] Performing initial data load...
+[2026-12-13T09:01:33.100Z] [stdout] [16:01:33 INFO]: [LuckPerms] Successfully enabled. (took 581ms)
+[2026-12-13T09:01:33.101Z] [stdout] [16:01:33 INFO]: Preparing level "world"
+[2026-12-13T09:01:33.545Z] [stdout] [16:01:33 INFO]: Loading 0 persistent chunks for level 'minecraft:overworld'...
+[2026-12-13T09:01:33.546Z] [stdout] [16:01:33 INFO]: Preparing spawn area: 100%
+[2026-12-13T09:01:33.556Z] [stdout] [16:01:33 INFO]: Prepared spawn area in 11 ms
+[2026-12-13T09:01:33.556Z] [stdout] [16:01:33 INFO]: Loading 0 persistent chunks for level 'minecraft:the_nether'...
+[2026-12-13T09:01:33.572Z] [stdout] [16:01:33 INFO]: Prepared spawn area in 15 ms
+[2026-12-13T09:01:33.572Z] [stdout] [16:01:33 INFO]: Loading 0 persistent chunks for level 'minecraft:the_end'...
+[2026-12-13T09:01:33.587Z] [stdout] [16:01:33 INFO]: Prepared spawn area in 15 ms
+[2026-12-13T09:01:33.587Z] [stdout] [16:01:33 INFO]: Done preparing level "world" (0.486s)
+[2026-12-13T09:01:33.590Z] [stdout] [16:01:33 INFO]: [CoreProtect] Enabling CoreProtect v25.0
+[2026-12-13T09:01:34.222Z] [stdout] [16:01:34 INFO]: [CoreProtect] CoreProtect Community Edition has been successfully enabled![38;2;255;255;255m [0m
+[2026-12-13T09:01:34.222Z] [stdout] [16:01:34 INFO]: [CoreProtect] Using DuckDB for data storage.
+[2026-12-13T09:01:34.222Z] [stdout] [16:01:34 INFO]: --------------------
+[2026-12-13T09:01:34.222Z] [stdout] [16:01:34 INFO]: [CoreProtect] Enjoy CoreProtect? Join our Discord!
+[2026-12-13T09:01:34.222Z] [stdout] [16:01:34 INFO]: [CoreProtect] Discord: www.coreprotect.net/discord/
+[2026-12-13T09:01:34.222Z] [stdout] [16:01:34 INFO]: --------------------
+[2026-12-13T09:01:34.337Z] [stdout] [16:01:34 INFO]: [spark] Starting background profiler...
+[2026-12-13T09:01:34.345Z] [stdout] [16:01:34 INFO]: [spark] The async-profiler engine is not supported for your os/arch (windows11/amd64), so the built-in Java engine will be used instead.
+[2026-12-13T09:01:34.383Z] [stdout] [16:01:34 INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[2026-12-13T09:01:34.406Z] [stdout] [16:01:34 INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[2026-12-13T09:01:34.424Z] [stdout] [16:01:34 INFO]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[2026-12-13T09:01:34.445Z] [stdout] [16:01:34 INFO]: Running delayed init tasks
+[2026-12-13T09:01:34.446Z] [stdout] [16:01:34 INFO]: Done (9.801s)! For help, type "help"
+[2026-12-13T09:01:34.466Z] [stdout] [16:01:34 ERROR]: Command exception: /stop
+[2026-12-13T09:01:34.466Z] [stdout] java.lang.NullPointerException: Cannot invoke "net.minecraft.server.level.ServerLevel.getGameRules()" because the return value of "net.minecraft.commands.CommandSourceStack.getLevel()" is null
+[2026-12-13T09:01:34.466Z] [stdout] 	at net.minecraft.commands.Commands.executeCommandInContext(Commands.java:473) ~[paper-26.3.jar:26.3-273-f9a9898]
+[2026-12-13T09:01:34.466Z] [stdout] 	at net.minecraft.commands.Commands.performCommand(Commands.java:388) ~[paper-26.3.jar:26.3-273-f9a9898]
+[2026-12-13T09:01:34.466Z] [stdout] 	at net.minecraft.commands.Commands.performCommand(Commands.java:376) ~[paper-26.3.jar:26.3-273-f9a9898]
+[2026-12-13T09:01:34.466Z] [stdout] 	at net.minecraft.commands.Commands.performPrefixedCommand(Commands.java:367) ~[paper-26.3.jar:26.3-273-f9a9898]
+[2026-12-13T09:01:34.466Z] [stdout] 	at net.minecraft.server.dedicated.DedicatedServer.handleConsoleInputs(DedicatedServer.java:574) ~[paper-26.3.jar:26.3-273-f9a9898]
+[2026-12-13T09:01:34.466Z] [stdout] 	at net.minecraft.server.dedicated.DedicatedServer.tickConnection(DedicatedServer.java:530) ~[paper-26.3.jar:26.3-273-f9a9898]
+[2026-12-13T09:01:34.466Z] [stdout] 	at net.minecraft.server.MinecraftServer.tickChildren(MinecraftServer.java:1823) ~[paper-26.3.jar:26.3-273-f9a9898]
+[2026-12-13T09:01:34.466Z] [stdout] 	at net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:1606) ~[paper-26.3.jar:26.3-273-f9a9898]
+[2026-12-13T09:01:34.466Z] [stdout] 	at net.minecraft.server.dedicated.DedicatedServer.tickServer(DedicatedServer.java:404) ~[paper-26.3.jar:26.3-273-f9a9898]
+[2026-12-13T09:01:34.466Z] [stdout] 	at net.minecraft.server.MinecraftServer.processPacketsAndTick(MinecraftServer.java:1664) ~[paper-26.3.jar:26.3-273-f9a9898]
+[2026-12-13T09:01:34.466Z] [stdout] 	at net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:1334) ~[paper-26.3.jar:26.3-273-f9a9898]
+[2026-12-13T09:01:34.466Z] [stdout] 	at net.minecraft.server.MinecraftServer.lambda$spin$0(MinecraftServer.java:300) ~[paper-26.3.jar:26.3-273-f9a9898]
+[2026-12-13T09:01:34.466Z] [stdout] 	at java.base/java.lang.Thread.run(Thread.java:1474) ~[?:?]
+[2026-12-13T09:01:34.483Z] [stdout] [16:01:34 INFO]: System chat: [38;2;255;85;85mAn unexpected error occurred while trying to execute that command[0m
+[2026-12-13T09:01:35.035Z] [stdout] [16:01:35 INFO]: *** Currently you are 4 builds behind ***
+[2026-12-13T09:01:35.035Z] [stdout] [16:01:35 INFO]: *** It is highly recommended to download the latest build from https://papermc.io/downloads/paper ***
+[2026-12-13T09:02:26.511Z] [system] [Server Manager] Процесс не завершился вовремя — принудительное завершение
+[2026-12-13T09:02:26.618Z] [system] [Server Manager] Процесс завершён с кодом 1
