@@ -272,7 +272,10 @@ export async function previewLaunch(config: LaunchConfig, options: PreviewOption
         else items.push({ id: 'eula', title: 'Лицензия Mojang (eula.txt)', status: 'warn', detail: 'В eula.txt не стоит eula=true — сервер не запустится.', fix: 'Откройте eula.txt и поставьте eula=true.' });
       }
       const memoryMb = Number(params.memoryMb);
-      if (totalMb && memoryMb <= totalMb * 0.8) items.push({ id: 'memory', title: 'Память', status: 'ok', detail: `Серверу выделено ${memoryTitle(memoryMb)} из ${memoryTitle(Math.round(totalMb))} оперативной памяти компьютера.` });
+      if (totalMb && memoryMb <= totalMb * 0.8) {
+        const freeMemoryMb = Math.max(0, Math.round(totalMb) - memoryMb);
+        items.push({ id: 'memory', title: 'Память', status: 'ok', detail: `Серверу выделено ${memoryTitle(memoryMb)}. Осталось свободно ${memoryTitle(freeMemoryMb)} ОЗУ.` });
+      }
       await checkPort();
       break;
     }
