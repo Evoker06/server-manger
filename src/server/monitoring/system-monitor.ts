@@ -25,6 +25,7 @@ export interface Temperature { label: string; celsius: number }
 export interface HistoryPoint { t: number; cpu: number; mem: number; rx: number; tx: number }
 export interface ProcessSample { pid: number; ppid: number; rssBytes: number; cpuSeconds: number }
 export interface AppUsage { pid: number; processes: number; memoryBytes: number; cpuPercent: number | null }
+export type AppUsageMap = Map<number, AppUsage>;
 
 export interface MonitorOptions {
   platform?: string;
@@ -73,8 +74,10 @@ export class SystemMonitor {
   private timer: NodeJS.Timeout | null = null;
   private points: HistoryPoint[] = [];
   private lastCpu: { idle: number; total: number } | null = null;
+  private lastCores: Array<{ idle: number; total: number }> | null = null;
   private lastNet: { rx: number; tx: number; at: number } | null = null;
   private cpuPercent = 0;
+  private corePercents: number[] = [];
   private netRates = { rx: 0, tx: 0 };
   private cache = new Map<string, { at: number; value: unknown }>();
   private lastProcesses: { at: number; byPid: Map<number, ProcessSample> } | null = null;
@@ -95,9 +98,28 @@ export class SystemMonitor {
   stop(): void { if (this.timer) clearInterval(this.timer); this.timer = null; }
 
   async sample(): Promise<HistoryPoint> {
-    const times = os.cpus().reduce((sum, cpu) => ({ idle: sum.idle + cpu.times.idle, total: sum.total + cpu.times.user + cpu.times.nice + cpu.times.sys + cpu.times.idle + cpu.times.irq }), { idle: 0, total: 0 });
+    const cpus = os.cpus();
+    const times = cpus.reduce((sum, cpu) => ({ idle: sum.idle + cpu.times.idle, total: sum.total + cpu.times.user + cpu.times.nice + cpu.times.sys + cpu.times.idle + cpu.times.irq }), { idle: 0, total: 0 });
     if (this.lastCpu && times.total > this.lastCpu.total) this.cpuPercent = Math.round((1 - (times.idle - this.lastCpu.idle) / (times.total - this.lastCpu.total)) * 1000) / 10;
     this.lastCpu = times;
+
+    const currentCores = cpus.map(cpu => ({
+      idle: cpu.times.idle,
+      total: cpu.times.user + cpu.times.nice + cpu.times.sys + cpu.times.idle + cpu.times.irq,
+    }));
+    if (this.lastCores && this.lastCores.length === currentCores.length) {
+      this.corePercents = currentCores.map((cur, idx) => {
+        const prev = this.lastCores![idx];
+        const deltaTotal = cur.total - prev.total;
+        if (deltaTotal <= 0) return this.corePercents[idx] ?? 0;
+        const deltaIdle = Math.max(0, cur.idle - prev.idle);
+        const pct = (1 - deltaIdle / deltaTotal) * 100;
+        return Math.round(Math.min(100, Math.max(0, pct)) * 10) / 10;
+      });
+    } else {
+      this.corePercents = currentCores.map(() => 0);
+    }
+    this.lastCores = currentCores;
 
     const counters = await this.networkCounters();
     const now = this.opts.now();
@@ -239,11 +261,15 @@ export class SystemMonitor {
   }
 
   async snapshot() {
+    // Не полагаемся только на фоновый таймер: удалённый агент может получить
+    // запрос сразу после запуска или после паузы. Снимаем CPU-счётчики при
+    // запросе, чтобы corePercents всегда содержал актуальный список ядер.
+    await this.sample();
     const cpus = os.cpus();
     const [disks, temperatures, gpus] = await Promise.all([this.disks(), this.temperatures(), this.gpus()]);
     return {
       host: { hostname: os.hostname(), platform: this.opts.platform, release: os.release(), arch: os.arch(), uptimeSeconds: Math.round(os.uptime()), node: process.version },
-      cpu: { model: cpus[0]?.model?.trim() ?? '', cores: cpus.length, usagePercent: this.cpuPercent, load: os.loadavg().map(value => Math.round(value * 100) / 100) },
+      cpu: { model: cpus[0]?.model?.trim() ?? '', cores: cpus.length, usagePercent: this.cpuPercent, corePercents: [...this.corePercents], load: os.loadavg().map(value => Math.round(value * 100) / 100) },
       memory: this.memory(),
       network: { receiveBytesPerSecond: Math.round(this.netRates.rx), sendBytesPerSecond: Math.round(this.netRates.tx) },
       disks, temperatures, gpus,
@@ -278,14 +304,14 @@ export class SystemMonitor {
   }
 
   /** Сумма по дереву процессов каждого запущенного приложения. Процент процессора — за время между двумя вызовами (первый вызов: null). */
-  async appUsage(roots: Array<{ appId: number; pid: number }>): Promise<Map<number, AppUsage>> {
+  async appUsage(roots: Array<{ appId: number; pid: number }>): Promise<AppUsageMap> {
     const table = await this.processTable();
     const now = this.opts.now();
     const children = new Map<number, ProcessSample[]>();
     for (const sample of table) { const list = children.get(sample.ppid) ?? []; list.push(sample); children.set(sample.ppid, list); }
     const byPid = new Map(table.map(sample => [sample.pid, sample]));
     const previous = this.lastProcesses;
-    const result = new Map<number, AppUsage>();
+    const result: AppUsageMap = new Map();
     for (const root of roots) {
       const tree: ProcessSample[] = [];
       const stack = byPid.has(root.pid) ? [byPid.get(root.pid) as ProcessSample] : [];
