@@ -33,6 +33,8 @@ export interface PreviewOptions {
   port?: number | null;
   runtimes: RuntimeInfo[];
   totalMemory?: number;
+  /** Доступная физическая память на момент проверки, в байтах. */
+  freeMemory?: number;
   platform?: string;
   exec?: ExecFn;
   env?: NodeJS.ProcessEnv;
@@ -272,9 +274,12 @@ export async function previewLaunch(config: LaunchConfig, options: PreviewOption
         else items.push({ id: 'eula', title: 'Лицензия Mojang (eula.txt)', status: 'warn', detail: 'В eula.txt не стоит eula=true — сервер не запустится.', fix: 'Откройте eula.txt и поставьте eula=true.' });
       }
       const memoryMb = Number(params.memoryMb);
-      if (totalMb && memoryMb <= totalMb * 0.8) {
-        const freeMemoryMb = Math.max(0, Math.round(totalMb) - memoryMb);
-        items.push({ id: 'memory', title: 'Память', status: 'ok', detail: `Серверу выделено ${memoryTitle(memoryMb)}. Осталось свободно ${memoryTitle(freeMemoryMb)} ОЗУ.` });
+      if (Number.isFinite(memoryMb) && memoryMb > 0) {
+        const freeMb = options.freeMemory === undefined ? undefined : Math.max(0, Math.floor(options.freeMemory / 1024 ** 2));
+        const lowMemory = freeMb !== undefined && memoryMb > freeMb;
+        const detail = `Серверу задан лимит ${memoryTitle(memoryMb)}.` + (freeMb === undefined ? '' : ` Сейчас доступно ${memoryTitle(freeMb)} ОЗУ.`);
+        items.push({ id: 'memory', title: 'Память', status: lowMemory ? 'warn' : 'ok', detail,
+          ...(lowMemory ? { fix: 'Доступной памяти меньше заданного лимита. Проверьте нагрузку и настройки сервера; лимит не означает фактическое потребление.' } : {}) });
       }
       await checkPort();
       break;

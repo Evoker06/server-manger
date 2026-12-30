@@ -320,7 +320,14 @@ export async function createPanel(options: PanelOptions): Promise<Panel> {
           logger.info(`Панель ${PANEL_VERSION} запущена: ${config.server.host}:${config.server.port}${agentService.enabled ? ` (режим агента${agentService.onlyMode ? ', только агент' : ''})` : ''}`);
           // Сначала находим то, что уже работает (панель могла упасть), и только потом автозапуск и расписание
           void manager.recover()
-            .then(found => { for (const app of found) logger.info(`Приложение «${app.name}» уже работает — повторно не запускается`); })
+            .then(found => { for (const app of found) {
+              logger.info(`Приложение «${app.name}» уже работает — повторно не запускается`);
+              if (!stopped) notifier.send('start', {
+                appId: String(app.id), title: 'Приложение обнаружено работающим', level: 'good',
+                description: `«${app.name}» уже работает после запуска панели.`,
+                fields: [{ name: 'Приложение', value: app.name, inline: true }],
+              });
+            } })
             .catch(error => logger.warn(`Проверка запущенных приложений не удалась: ${(error as Error).message}`))
             .then(() => { if (stopped) return; scheduler.start(); return autoStartApps(); });
           { const diskTimer = setInterval(() => { void disks.refresh(false).catch(() => {}); }, 60_000); diskTimer.unref(); timers.push(diskTimer); } // подключённые позже диски появляются в списке сами

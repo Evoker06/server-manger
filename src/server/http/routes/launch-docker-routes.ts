@@ -53,7 +53,7 @@ export function registerLaunchRoutes(deps: { router: Router }): void {
       const workingDir = body.workingDir === undefined || body.workingDir === null ? '' : requiredString(body, 'workingDir', { max: 1024, label: 'workingDir' });
       const port = body.port === undefined || body.port === null || body.port === '' ? null : Number(body.port);
       if (port !== null && (!Number.isInteger(port) || port < 1 || port > 65535)) throw new UserError('Порт: целое число от 1 до 65535', 400, 'invalid_request');
-      ctx.json(200, await previewLaunch(normalizeLaunch(body.launch), { workingDir, port, runtimes: await runtimes(body.refresh === true), totalMemory: os.totalmem() }));
+      ctx.json(200, await previewLaunch(normalizeLaunch(body.launch), { workingDir, port, runtimes: await runtimes(body.refresh === true), totalMemory: os.totalmem(), freeMemory: os.freemem() }));
     },
   });
 

@@ -56,6 +56,8 @@ export interface NotifierOptions {
   fetchFn?: typeof fetch;
   now?: () => number;
   timeoutMs?: number;
+  /** Интервалы повторной доставки уведомлений о запуске (мс). */
+  startRetryDelaysMs?: readonly number[];
 }
 
 const WINDOW_MS = 60_000;
@@ -175,8 +177,43 @@ export class Notifier {
   }
 
   private async deliver(settings: NotificationSettings, message: NotificationMessage): Promise<void> {
+    if (message.kind === 'start') {
+      // Независимые каналы: успешная доставка не повторяется, даже если другой канал недоступен.
+      const appKey = this.resolveAppKey(message);
+      const channels: ('Discord' | 'Telegram')[] = [];
+      if (this.canSendToDiscord(settings, appKey)) channels.push('Discord');
+      if (this.canSendToTelegram(settings, appKey)) channels.push('Telegram');
+      await Promise.all(channels.map(channel => this.deliverStart(settings, message, channel)));
+      return;
+    }
     const errors = await this.deliverCollecting(settings, message);
     for (const error of errors) this.opts.logger.warn(`Уведомление не отправлено: ${error}`);
+  }
+
+  private async deliverStart(settings: NotificationSettings, message: NotificationMessage, channel: 'Discord' | 'Telegram'): Promise<void> {
+    const delays = this.opts.startRetryDelaysMs ?? [2000, 5000, 10000, 20000, 30000];
+    const selected = channel === 'Discord'
+      ? { ...settings, telegramBotToken: '', telegramChatId: '' }
+      : { ...settings, discordWebhookUrl: '' };
+    for (let attempt = 0; ; attempt++) {
+      const errors = await this.deliverCollecting(selected, message);
+      if (!errors.length) return;
+      const error = errors.join('; ');
+      // Постоянные ошибки конфигурации не исправятся повторной отправкой.
+      const status = /: ответ (\d+)/.exec(error);
+      if ((status && Number(status[1]) < 500 && Number(status[1]) !== 429) || attempt >= delays.length) {
+        this.opts.logger.warn(`Уведомление не отправлено: ${error}`);
+        return;
+      }
+      this.opts.logger.warn(`Повтор отправки уведомления о запуске (${channel}): ${error}`);
+      await new Promise<void>(resolve => setTimeout(resolve, delays[attempt]));
+      // Не отправляем старое уведомление, если пользователь отключил его или сменил канал.
+      const current = this.opts.settings();
+      const appKey = this.resolveAppKey(message);
+      if (!current.onAppStart) return;
+      if (channel === 'Discord' && (!this.canSendToDiscord(current, appKey) || current.discordWebhookUrl !== settings.discordWebhookUrl)) return;
+      if (channel === 'Telegram' && (!this.canSendToTelegram(current, appKey) || current.telegramBotToken !== settings.telegramBotToken || current.telegramChatId !== settings.telegramChatId)) return;
+    }
   }
 
   /** Карточка Discord. Ограничения Discord: заголовок до 256 знаков, описание до 4096, до 25 полей (имя до 256, значение до 1024). */

@@ -13,6 +13,14 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
+// Linux MemAvailable includes reclaimable cache; MemFree alone does not.
+export function parseLinuxMemAvailable(meminfo: string): number | null {
+  const match = /^MemAvailable:\s+(\d+)\s+kB\s*$/m.exec(meminfo);
+  if (!match) return null;
+  const bytes = Number(match[1]) * 1024;
+  return Number.isSafeInteger(bytes) && bytes >= 0 ? bytes : null;
+}
+
 export type ExecFn = (command: string, args: string[], timeoutMs: number) => Promise<string>;
 
 export const defaultExec: ExecFn = (command, args, timeoutMs) => new Promise((resolve, reject) => {
@@ -141,8 +149,14 @@ export class SystemMonitor {
 
   memory() {
     const total = os.totalmem();
-    const free = os.freemem();
-    return { totalBytes: total, freeBytes: free, usedBytes: total - free, usedPercent: Math.round((1 - free / total) * 1000) / 10 };
+    let available = os.freemem();
+    if (process.platform === 'linux') {
+      try {
+        available = parseLinuxMemAvailable(fs.readFileSync('/proc/meminfo', 'utf8')) ?? available;
+      } catch { /* /proc may be unavailable; fall back to Node's value. */ }
+    }
+    const free = Math.max(0, Math.min(total, available));
+    return { totalBytes: total, freeBytes: free, usedBytes: total - free, usedPercent: total > 0 ? Math.round((1 - free / total) * 1000) / 10 : 0 };
   }
 
   private async cached<T>(key: string, ttlMs: number, load: () => Promise<T>, force = false): Promise<T> {
